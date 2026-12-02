@@ -1,5 +1,25 @@
 [
   {
+    "name": "[20261202]_[React2Shell(CVE-2025-55182) RSC Flight 프로토콜 역직렬화 취약점 분석]_[CVE]_[]_[Flight 프로토콜의 프로토타입 탐색과 RCE 공격 체인 분석].md",
+    "path": "security/[20261202]_[React2Shell(CVE-2025-55182) RSC Flight 프로토콜 역직렬화 취약점 분석]_[CVE]_[]_[Flight 프로토콜의 프로토타입 탐색과 RCE 공격 체인 분석].md",
+    "download_url": "security/[20261202]_[React2Shell(CVE-2025-55182) RSC Flight 프로토콜 역직렬화 취약점 분석]_[CVE]_[]_[Flight 프로토콜의 프로토타입 탐색과 RCE 공격 체인 분석].md"
+  },
+  {
+    "name": "[20261202]_[Next.js 미들웨어 우회 취약점(CVE-2025-29927) 분석]_[CVE]_[]_[X-Middleware-Subrequest 헤더와 MAX_RECURSION_DEPTH를 이용한 인가 우회 원리 분석].md",
+    "path": "security/[20261202]_[Next.js 미들웨어 우회 취약점(CVE-2025-29927) 분석]_[CVE]_[]_[X-Middleware-Subrequest 헤더와 MAX_RECURSION_DEPTH를 이용한 인가 우회 원리 분석].md",
+    "download_url": "security/[20261202]_[Next.js 미들웨어 우회 취약점(CVE-2025-29927) 분석]_[CVE]_[]_[X-Middleware-Subrequest 헤더와 MAX_RECURSION_DEPTH를 이용한 인가 우회 원리 분석].md"
+  },
+  {
+    "name": "[20261201]_[Next Master]_[wargame_web]_[dreamhack.png]_[드림핵 문제풀이].md",
+    "path": "security/[20261201]_[Next Master]_[wargame_web]_[dreamhack.png]_[드림핵 문제풀이].md",
+    "download_url": "security/[20261201]_[Next Master]_[wargame_web]_[dreamhack.png]_[드림핵 문제풀이].md"
+  },
+  {
+    "name": "[20261129]_[Not-only]_[wargame_web]_[dreamhack.png]_[드림핵 문제풀이].md",
+    "path": "security/[20261129]_[Not-only]_[wargame_web]_[dreamhack.png]_[드림핵 문제풀이].md",
+    "download_url": "security/[20261129]_[Not-only]_[wargame_web]_[dreamhack.png]_[드림핵 문제풀이].md"
+  },
+  {
     "name": "[20261125]_[youth-Case]_[wargame_web]_[dreamhack.png]_[드림핵 문제풀이].md",
     "path": "security/[20261125]_[youth-Case]_[wargame_web]_[dreamhack.png]_[드림핵 문제풀이].md",
     "download_url": "security/[20261125]_[youth-Case]_[wargame_web]_[dreamhack.png]_[드림핵 문제풀이].md"
@@ -10,9 +30,9 @@
     "download_url": "ai/[20261121]_[PyTorch 텐서 연산과 자동 미분(Autograd) 메커니즘]_[AI, PyTorch]_[]_[동적 계산 그래프와 backward 역전파 원리 및 경사 하강법 구현 분석].md"
   },
   {
-    "name": "[20261119]_[Java4Shell(CVE-2026-114938) OpenJDK Base64 디코더 취약점 분석]_[Security]_[]_[AVX-512 Base64 Intrinsic 정수 언더플로와 힙 오버플로 원리 분석].md",
-    "path": "security/[20261119]_[Java4Shell(CVE-2026-114938) OpenJDK Base64 디코더 취약점 분석]_[Security]_[]_[AVX-512 Base64 Intrinsic 정수 언더플로와 힙 오버플로 원리 분석].md",
-    "download_url": "security/[20261119]_[Java4Shell(CVE-2026-114938) OpenJDK Base64 디코더 취약점 분석]_[Security]_[]_[AVX-512 Base64 Intrinsic 정수 언더플로와 힙 오버플로 원리 분석].md"
+    "name": "[20261119]_[Java4Shell(CVE-2026-114938) OpenJDK Base64 디코더 취약점 분석]_[CVE]_[]_[AVX-512 Base64 Intrinsic 정수 언더플로와 힙 오버플로 원리 분석].md",
+    "path": "security/[20261119]_[Java4Shell(CVE-2026-114938) OpenJDK Base64 디코더 취약점 분석]_[CVE]_[]_[AVX-512 Base64 Intrinsic 정수 언더플로와 힙 오버플로 원리 분석].md",
+    "download_url": "security/[20261119]_[Java4Shell(CVE-2026-114938) OpenJDK Base64 디코더 취약점 분석]_[CVE]_[]_[AVX-512 Base64 Intrinsic 정수 언더플로와 힙 오버플로 원리 분석].md"
   },
   {
     "name": "[20261116]_[Addition calculator]_[wargame_web]_[dreamhack.png]_[드림핵 문제풀이].md",
