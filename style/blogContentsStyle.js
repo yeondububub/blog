@@ -33,12 +33,14 @@ if (typeof marked !== "undefined" && typeof marked.use === "function") {
 }
 
 /**
- * 다이어그램(.diagram-container, .diagram-card, .mermaid, svg) 내부 요소 여부를 판별합니다.
+ * 다이어그램(.diagram-container, .diagram-card, .mermaid, svg) 또는 링크 프리뷰 카드(.link-preview-card) 내부 요소 여부를 판별합니다.
  * @param {Element} el
  * @returns {boolean}
  */
 function isInsideDiagramElement(el) {
-  return Boolean(el.closest(".diagram-container, .diagram-card, .mermaid, svg"));
+  return Boolean(
+    el.closest(".diagram-container, .diagram-card, .mermaid, svg, .link-preview-card")
+  );
 }
 
 /**
@@ -46,6 +48,28 @@ function isInsideDiagramElement(el) {
  * @param {HTMLElement} rootEl - 스타일을 적용할 대상 루트 요소
  */
 function applyPostTypography(rootEl) {
+  if (typeof enhanceLinkPreviews === "function") {
+    enhanceLinkPreviews(rootEl);
+  }
+
+  rootEl.querySelectorAll("a.internal-post-link").forEach((link) => {
+    if (link.dataset.spaBound) return;
+    link.dataset.spaBound = "1";
+    link.addEventListener("click", (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) {
+        return;
+      }
+      const postName = link.dataset.internalPost;
+      if (!postName) return;
+      event.preventDefault();
+      if (typeof handleRoute === "function") {
+        history.pushState(null, "", `?post=${encodeURIComponent(postName)}`);
+        handleRoute();
+      } else {
+        window.location.href = link.href;
+      }
+    });
+  });
   const tagStyleMap = [
     ["h1", posth1Style],
     ["h2", posth2Style],
