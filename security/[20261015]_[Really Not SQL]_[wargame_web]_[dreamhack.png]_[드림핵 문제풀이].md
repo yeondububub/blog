@@ -1,6 +1,6 @@
 # Really Not SQL
 
-[문제 링크](https://dreamhack.io/wargame/challenges/2105)
+https://dreamhack.io/wargame/challenges/2105
 
 ## 문제 분석
 

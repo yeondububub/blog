@@ -1,6 +1,6 @@
 # Tomcat Manager
 
-[문제 링크](https://dreamhack.io/wargame/challenges/248)
+https://dreamhack.io/wargame/challenges/248
 
 ## 문제 분석
 

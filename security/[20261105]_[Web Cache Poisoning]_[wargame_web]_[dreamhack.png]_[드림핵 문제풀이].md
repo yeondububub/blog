@@ -1,6 +1,6 @@
 # Web Cache Poisoning
 
-[문제 링크](https://dreamhack.io/wargame/challenges/2755)
+https://dreamhack.io/wargame/challenges/2755
 
 ## 문제 분석
 

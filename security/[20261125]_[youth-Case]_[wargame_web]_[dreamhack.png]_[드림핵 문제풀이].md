@@ -1,6 +1,6 @@
 # youth-Case
 
-[문제 링크](https://dreamhack.io/wargame/challenges/1402)
+https://dreamhack.io/wargame/challenges/1402
 
 ## 문제 분석
 

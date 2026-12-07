@@ -1,6 +1,6 @@
 # Addition calculator
 
-[문제 링크](https://dreamhack.io/wargame/challenges/1021)
+https://dreamhack.io/wargame/challenges/1021
 
 ## 문제 분석
 

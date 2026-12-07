@@ -1,6 +1,6 @@
 # web-HTTP-CLI
 
-[문제 링크](https://dreamhack.io/wargame/challenges/76)
+https://dreamhack.io/wargame/challenges/76
 
 ## 문제 분석
 

@@ -1,6 +1,6 @@
 # Switching Command
 
-[문제 링크](https://dreamhack.io/wargame/challenges/1081)
+https://dreamhack.io/wargame/challenges/1081
 
 ## 문제 분석
 

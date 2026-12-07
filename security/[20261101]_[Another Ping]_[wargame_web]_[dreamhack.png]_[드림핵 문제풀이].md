@@ -1,6 +1,6 @@
 # Another Ping
 
-[문제 링크](https://dreamhack.io/wargame/challenges/2377)
+https://dreamhack.io/wargame/challenges/2377
 
 ## 문제 분석
 

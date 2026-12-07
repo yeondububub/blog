@@ -1,6 +1,6 @@
 # CProxy: Inject
 
-[문제 링크](https://dreamhack.io/wargame/challenges/677)
+https://dreamhack.io/wargame/challenges/677
 
 ## 문제 분석
 

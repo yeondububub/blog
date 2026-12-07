@@ -1,6 +1,6 @@
 # Next Master
 
-[문제 링크](https://dreamhack.io/wargame/challenges/1893)
+https://dreamhack.io/wargame/challenges/1893
 
 ## 문제 분석
 
