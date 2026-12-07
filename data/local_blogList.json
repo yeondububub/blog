@@ -1,5 +1,20 @@
 [
   {
+    "name": "[20261206]_[토크나이저(BPE)와 임베딩 및 회전 위치 인코딩(RoPE) 원리]_[AI, LLM]_[]_[Byte-Level BPE 서브워드 분할과 토큰 임베딩 및 RoPE 상대 위치 인코딩 구현].md",
+    "path": "ai/[20261206]_[토크나이저(BPE)와 임베딩 및 회전 위치 인코딩(RoPE) 원리]_[AI, LLM]_[]_[Byte-Level BPE 서브워드 분할과 토큰 임베딩 및 RoPE 상대 위치 인코딩 구현].md",
+    "download_url": "ai/[20261206]_[토크나이저(BPE)와 임베딩 및 회전 위치 인코딩(RoPE) 원리]_[AI, LLM]_[]_[Byte-Level BPE 서브워드 분할과 토큰 임베딩 및 RoPE 상대 위치 인코딩 구현].md"
+  },
+  {
+    "name": "[20261206]_[Self-Attention과 Transformer 아키텍처 구조 분석]_[AI, LLM]_[]_[Scaled Dot-Product Attention과 Multi-Head Attention 및 Pre-LN Transformer 블록 구현].md",
+    "path": "ai/[20261206]_[Self-Attention과 Transformer 아키텍처 구조 분석]_[AI, LLM]_[]_[Scaled Dot-Product Attention과 Multi-Head Attention 및 Pre-LN Transformer 블록 구현].md",
+    "download_url": "ai/[20261206]_[Self-Attention과 Transformer 아키텍처 구조 분석]_[AI, LLM]_[]_[Scaled Dot-Product Attention과 Multi-Head Attention 및 Pre-LN Transformer 블록 구현].md"
+  },
+  {
+    "name": "[20261205]_[CProxy Forge]_[wargame_web]_[dreamhack.png]_[드림핵 문제풀이].md",
+    "path": "security/[20261205]_[CProxy Forge]_[wargame_web]_[dreamhack.png]_[드림핵 문제풀이].md",
+    "download_url": "security/[20261205]_[CProxy Forge]_[wargame_web]_[dreamhack.png]_[드림핵 문제풀이].md"
+  },
+  {
     "name": "[20261204]_[crawling]_[wargame_web]_[dreamhack.png]_[드림핵 문제풀이].md",
     "path": "security/[20261204]_[crawling]_[wargame_web]_[dreamhack.png]_[드림핵 문제풀이].md",
     "download_url": "security/[20261204]_[crawling]_[wargame_web]_[dreamhack.png]_[드림핵 문제풀이].md"
@@ -113,11 +128,6 @@
     "name": "[20260901]_[asdf를 활용한 다중 런타임 버전 관리]_[Development]_[]_[asdf의 아키텍처와 설치 및 .tool-versions 기반 다중 런타임 버전 관리 방법].md",
     "path": "development/[20260901]_[asdf를 활용한 다중 런타임 버전 관리]_[Development]_[]_[asdf의 아키텍처와 설치 및 .tool-versions 기반 다중 런타임 버전 관리 방법].md",
     "download_url": "development/[20260901]_[asdf를 활용한 다중 런타임 버전 관리]_[Development]_[]_[asdf의 아키텍처와 설치 및 .tool-versions 기반 다중 런타임 버전 관리 방법].md"
-  },
-  {
-    "name": "[20260831]_[데이터 전처리 기법 정리]_[Pandas]_[]_[결측치와 이상치 처리부터 인코딩과 스케일링까지 수치형 및 범주형 데이터 전처리 과정 분석].ipynb",
-    "path": "ai/[20260831]_[데이터 전처리 기법 정리]_[Pandas]_[]_[결측치와 이상치 처리부터 인코딩과 스케일링까지 수치형 및 범주형 데이터 전처리 과정 분석].ipynb",
-    "download_url": "ai/[20260831]_[데이터 전처리 기법 정리]_[Pandas]_[]_[결측치와 이상치 처리부터 인코딩과 스케일링까지 수치형 및 범주형 데이터 전처리 과정 분석].ipynb"
   },
   {
     "name": "[20260830]_[Combine Subject의 동작 원리와 @Published 프로퍼티 래퍼 비교]_[Swift, Combine]_[swift_ui.png]_[PassthroughSubject와 CurrentValueSubject의 차이점 및 SwiftUI ObservableObject 연동 패턴 분석].md",
