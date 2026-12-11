@@ -1,6 +1,6 @@
 # WEB_2021A_Medium
 
-[문제 링크](https://dreamhack.io/wargame/challenges/115)
+https://dreamhack.io/wargame/challenges/115
 
 ## 문제 분석
 
