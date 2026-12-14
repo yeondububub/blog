@@ -1,5 +1,10 @@
 [
   {
+    "name": "[20261214]_[Spring AOP와 Redis로 @Idempotent 멱등성 어노테이션 만들기]_[Spring, Redis]_[]_[@Idempotent 멱등성 어노테이션 만들기].md",
+    "path": "backend/[20261214]_[Spring AOP와 Redis로 @Idempotent 멱등성 어노테이션 만들기]_[Spring, Redis]_[]_[@Idempotent 멱등성 어노테이션 만들기].md",
+    "download_url": "backend/[20261214]_[Spring AOP와 Redis로 @Idempotent 멱등성 어노테이션 만들기]_[Spring, Redis]_[]_[@Idempotent 멱등성 어노테이션 만들기].md"
+  },
+  {
     "name": "[20261213]_[Spring AOP와 Redisson으로 @DistributedLock 어노테이션 만들기]_[Spring, Redis]_[]_[@DistributedLock 어노테이션 만들기].md",
     "path": "backend/[20261213]_[Spring AOP와 Redisson으로 @DistributedLock 어노테이션 만들기]_[Spring, Redis]_[]_[@DistributedLock 어노테이션 만들기].md",
     "download_url": "backend/[20261213]_[Spring AOP와 Redisson으로 @DistributedLock 어노테이션 만들기]_[Spring, Redis]_[]_[@DistributedLock 어노테이션 만들기].md"
