@@ -62,12 +62,12 @@ function extractFileInfo(filename) {
 
   if (matches) {
     const title = matches[2];
-    // 썸네일이 비어 있을 때 제목 문자열 기반으로 일관된 기본 썸네일(thumb1.png ~ thumb7.png) 매핑
+    // 썸네일이 비어 있을 때 제목 문자열 기반으로 일관된 기본 썸네일(thumb1.png ~ thumb9.png) 매핑
     const titleCharCodeSum = Array.from(title).reduce(
       (acc, char) => acc + char.charCodeAt(0),
       0
     );
-    const defaultThumbIndex = (titleCharCodeSum % 7) + 1;
+    const defaultThumbIndex = (titleCharCodeSum % 9) + 1;
 
     return {
       date: matches[1],
