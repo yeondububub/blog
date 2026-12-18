@@ -320,6 +320,10 @@ html.dark #page-next:disabled::after {
 }
 
 /* Dark Mode Overrides for Code Blocks & Syntax Highlighting (Highlight.js) */
+html.dark {
+  color-scheme: dark;
+}
+
 html.dark pre {
   background-color: #1a1b1e !important;
   color: #e2e8f0 !important;
@@ -331,6 +335,72 @@ html.dark pre code,
 html.dark pre > code {
   background-color: transparent !important;
   color: #e2e8f0 !important;
+}
+
+/* Code Block Scrollbar Styles (Light & Dark Mode) */
+pre::-webkit-scrollbar,
+pre code::-webkit-scrollbar,
+code.hljs::-webkit-scrollbar,
+.output-text::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+
+pre::-webkit-scrollbar-track,
+pre code::-webkit-scrollbar-track,
+code.hljs::-webkit-scrollbar-track,
+.output-text::-webkit-scrollbar-track,
+pre::-webkit-scrollbar-corner,
+pre code::-webkit-scrollbar-corner,
+code.hljs::-webkit-scrollbar-corner,
+.output-text::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+pre::-webkit-scrollbar-thumb,
+pre code::-webkit-scrollbar-thumb,
+code.hljs::-webkit-scrollbar-thumb,
+.output-text::-webkit-scrollbar-thumb {
+  background-color: rgba(141, 146, 153, 0.35);
+  border-radius: 9999px;
+}
+
+pre::-webkit-scrollbar-thumb:hover,
+pre code::-webkit-scrollbar-thumb:hover,
+code.hljs::-webkit-scrollbar-thumb:hover,
+.output-text::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(141, 146, 153, 0.6);
+}
+
+html.dark pre::-webkit-scrollbar-thumb,
+html.dark pre code::-webkit-scrollbar-thumb,
+html.dark code.hljs::-webkit-scrollbar-thumb,
+html.dark .output-text::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.3);
+}
+
+html.dark pre::-webkit-scrollbar-thumb:hover,
+html.dark pre code::-webkit-scrollbar-thumb:hover,
+html.dark code.hljs::-webkit-scrollbar-thumb:hover,
+html.dark .output-text::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(148, 163, 184, 0.55);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  pre,
+  pre code,
+  code.hljs,
+  .output-text {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(141, 146, 153, 0.4) transparent;
+  }
+
+  html.dark pre,
+  html.dark pre code,
+  html.dark code.hljs,
+  html.dark .output-text {
+    scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+  }
 }
 
 html.dark .hljs-comment,
