@@ -47,6 +47,66 @@ function escapeHtml(text) {
     .replace(/'/g, "&#039;");
 }
 
+const DEFAULT_THUMB_COUNT = 10;
+const POST_FILENAME_INFO_REGEX =
+  /^\[(\d{8})\]_\[(.*?)\]_\[(.*?)\]_\[(.*?)\]_\[(.*?)\](?:\_\[(.*?)\])?\.(md|ipynb)$/;
+
+let cachedDefaultThumbMap = null;
+let cachedDefaultThumbSignature = "";
+
+/**
+ * 제목 문자열 기반으로 기본 썸네일 번호(1 ~ DEFAULT_THUMB_COUNT)를 해시 계산합니다.
+ * @param {string} title - 포스트 제목
+ * @returns {number}
+ */
+function computeTitleThumbIndex(title) {
+  const titleCharCodeSum = Array.from(title).reduce(
+    (acc, char) => acc + char.charCodeAt(0),
+    0
+  );
+  return (titleCharCodeSum % DEFAULT_THUMB_COUNT) + 1;
+}
+
+/**
+ * 전체 포스트 목록(오래된 글 -> 최신 글 순)을 기준으로 인접한 기본 썸네일 중복을 회피한 매핑을 생성합니다.
+ * @returns {Map<string, number>|null}
+ */
+function getDefaultThumbMap() {
+  if (typeof blogList === "undefined" || !Array.isArray(blogList) || blogList.length === 0) {
+    return null;
+  }
+
+  const signature = `${blogList.length}:${blogList[0]?.name || ""}:${blogList[blogList.length - 1]?.name || ""}`;
+  if (cachedDefaultThumbMap && cachedDefaultThumbSignature === signature) {
+    return cachedDefaultThumbMap;
+  }
+
+  const map = new Map();
+  let prevThumbIndex = -1;
+
+  // 오래된 글부터 순회하여 새 글이 추가되어도 기존 글의 썸네일이 유지되도록 함
+  for (let i = blogList.length - 1; i >= 0; i--) {
+    const rawName = blogList[i]?.name;
+    if (!rawName) continue;
+
+    const normalizedName = rawName.normalize("NFC");
+    const matches = normalizedName.match(POST_FILENAME_INFO_REGEX);
+    if (!matches || matches[4]) continue;
+
+    let thumbIndex = computeTitleThumbIndex(matches[2]);
+    if (thumbIndex === prevThumbIndex) {
+      thumbIndex = (thumbIndex % DEFAULT_THUMB_COUNT) + 1;
+    }
+
+    map.set(normalizedName, thumbIndex);
+    prevThumbIndex = thumbIndex;
+  }
+
+  cachedDefaultThumbMap = map;
+  cachedDefaultThumbSignature = signature;
+  return map;
+}
+
 /**
  * 블로그 포스트 파일명 규칙을 정규식으로 파싱하여 메타데이터 객체를 반환합니다.
  * 파일명 형식: [YYYYMMDD]_[제목]_[카테고리]_[썸네일]_[설명]_[저자ID].(md|ipynb)
@@ -56,18 +116,18 @@ function escapeHtml(text) {
 function extractFileInfo(filename) {
   if (!filename) return null;
   const normalizedFilename = filename.normalize("NFC");
-  const regex =
-    /^\[(\d{8})\]_\[(.*?)\]_\[(.*?)\]_\[(.*?)\]_\[(.*?)\](?:\_\[(.*?)\])?\.(md|ipynb)$/;
-  const matches = normalizedFilename.match(regex);
+  const matches = normalizedFilename.match(POST_FILENAME_INFO_REGEX);
 
   if (matches) {
     const title = matches[2];
-    // 썸네일이 비어 있을 때 제목 문자열 기반으로 일관된 기본 썸네일(thumb1.png ~ thumb10.png) 매핑
-    const titleCharCodeSum = Array.from(title).reduce(
-      (acc, char) => acc + char.charCodeAt(0),
-      0
-    );
-    const defaultThumbIndex = (titleCharCodeSum % 10) + 1;
+    let defaultThumbIndex = computeTitleThumbIndex(title);
+
+    if (!matches[4]) {
+      const thumbMap = getDefaultThumbMap();
+      if (thumbMap && thumbMap.has(normalizedFilename)) {
+        defaultThumbIndex = thumbMap.get(normalizedFilename);
+      }
+    }
 
     return {
       date: matches[1],
