@@ -1,5 +1,10 @@
 [
   {
+    "name": "[20261222]_[MySQL Offset과 Cursor(No-Offset) 페이징 비교]_[SQL]_[]_[100만 건 결제 테이블에서 Offset, Deferred Join, Cursor 페이징 실행 계획과 조회 성능 비교].md",
+    "path": "backend/[20261222]_[MySQL Offset과 Cursor(No-Offset) 페이징 비교]_[SQL]_[]_[100만 건 결제 테이블에서 Offset, Deferred Join, Cursor 페이징 실행 계획과 조회 성능 비교].md",
+    "download_url": "backend/[20261222]_[MySQL Offset과 Cursor(No-Offset) 페이징 비교]_[SQL]_[]_[100만 건 결제 테이블에서 Offset, Deferred Join, Cursor 페이징 실행 계획과 조회 성능 비교].md"
+  },
+  {
     "name": "[20261221]_[Algorithm confusion attacks]_[]_[]_[Algorithm confusion attacks에 대해 알아보자].md",
     "path": "security/[20261221]_[Algorithm confusion attacks]_[]_[]_[Algorithm confusion attacks에 대해 알아보자].md",
     "download_url": "security/[20261221]_[Algorithm confusion attacks]_[]_[]_[Algorithm confusion attacks에 대해 알아보자].md"
