@@ -1,5 +1,10 @@
 [
   {
+    "name": "[20261219]_[MySQL 복합 인덱스 설계와 EXPLAIN ANALYZE 분석]_[SQL]_[]_[100만 건 결제 테이블에서 인덱스 구성별 실행 계획과 조회 성능 비교].md",
+    "path": "backend/[20261219]_[MySQL 복합 인덱스 설계와 EXPLAIN ANALYZE 분석]_[SQL]_[]_[100만 건 결제 테이블에서 인덱스 구성별 실행 계획과 조회 성능 비교].md",
+    "download_url": "backend/[20261219]_[MySQL 복합 인덱스 설계와 EXPLAIN ANALYZE 분석]_[SQL]_[]_[100만 건 결제 테이블에서 인덱스 구성별 실행 계획과 조회 성능 비교].md"
+  },
+  {
     "name": "[20261217]_[45c6]_[wargame_web]_[dreamhack.png]_[드림핵 문제풀이].md",
     "path": "security/[20261217]_[45c6]_[wargame_web]_[dreamhack.png]_[드림핵 문제풀이].md",
     "download_url": "security/[20261217]_[45c6]_[wargame_web]_[dreamhack.png]_[드림핵 문제풀이].md"
