@@ -250,15 +250,61 @@ function attachPreCopyButtons(rootEl, preStyleClasses) {
       event.stopPropagation();
       try {
         await navigator.clipboard.writeText(codeText);
-        alert("복사되었습니다.");
+        showToast("복사되었습니다.", "success", 3000);
       } catch (err) {
         console.error("Failed to copy text: ", err);
-        alert("복사에 실패했습니다.");
+        showToast("복사에 실패했습니다.", "error", 3000);
       }
     });
 
     pre.appendChild(copyButton);
   });
+}
+
+/**
+ * marked.parse 실행 전 LaTeX 수식 블록($$...$$, $...$, \[...\], \(...\))을 플레이스홀더로 보호하여
+ * 언더스코어(_)의 <em> 변환 및 이중 백슬래시(\\) 손실을 방지한 뒤 복원합니다.
+ * 코드 블록(```...```) 및 인라인 코드(`...`) 내부의 $ 기호는 보호 대상에서 제외합니다.
+ * @param {string} text - 원본 마크다운 문자열
+ * @returns {string} 수식이 보존된 파싱 HTML 문자열
+ */
+function parseMarkdownWithMath(text) {
+  const codePlaceholders = [];
+  const mathPlaceholders = [];
+
+  // 1. 코드 블록 및 인라인 코드 임시 보호
+  let protectedText = text.replace(/```[\s\S]*?```|`[^`\n]+`/g, (match) => {
+    const idx = codePlaceholders.push(match) - 1;
+    return `CODEBLOCKPLACEHOLDER${idx}END`;
+  });
+
+  // 2. 디스플레이 수식($$...$$, \[...\]) 및 인라인 수식($...$, \(...\)) 임시 보호
+  const escapeMathForHtml = (raw) =>
+    raw.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+  protectedText = protectedText.replace(
+    /\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\]|\\\([\s\S]+?\\\)|(?<!\\)\$(?!\s)([^\$\n]+?)(?<!\s)\$/g,
+    (match) => {
+      const idx = mathPlaceholders.push(escapeMathForHtml(match)) - 1;
+      return `MATHBLOCKPLACEHOLDER${idx}END`;
+    }
+  );
+
+  // 3. 코드 블록 복원 후 marked.parse 수행
+  protectedText = protectedText.replace(
+    /CODEBLOCKPLACEHOLDER(\d+)END/g,
+    (_, idx) => codePlaceholders[Number(idx)]
+  );
+
+  let html = marked.parse(protectedText);
+
+  // 4. 수식 플레이스홀더를 원본 LaTeX 문자열로 복원
+  html = html.replace(
+    /MATHBLOCKPLACEHOLDER(\d+)END/g,
+    (_, idx) => mathPlaceholders[Number(idx)]
+  );
+
+  return html;
 }
 
 /**
@@ -269,7 +315,7 @@ function attachPreCopyButtons(rootEl, preStyleClasses) {
  */
 function styleMarkdown(kinds, text, title_info = null) {
   const tempDiv = document.createElement("div");
-  const html = marked.parse(text);
+  const html = parseMarkdownWithMath(text);
   tempDiv.innerHTML = html;
 
   // 1. Mermaid 다이어그램 코드 블록 변환 (pre 스타일링 전에 수행)

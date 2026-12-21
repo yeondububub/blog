@@ -174,3 +174,48 @@ function getPostDownloadUrl(post) {
   const pathDir = window.location.pathname.replace(/\/[^\/]*\.[^\/]*$/, "").replace(/\/+$/, "") + "/";
   return `${window.location.origin}${pathDir}${cleanPath}`;
 }
+
+let blogToastTimer = null;
+
+/**
+ * 화면 하단에 자체 토스트 알림을 표시하고 지정된 시간(기본 3초) 후 자동으로 숨깁니다.
+ * @param {string} message - 표시할 알림 메시지
+ * @param {'success'|'error'|'info'} [type='success'] - 알림 유형
+ * @param {number} [duration=3000] - 표시 유지 시간(ms)
+ */
+function showToast(message, type = "success", duration = 3000) {
+  if (typeof document === "undefined" || !document.body) return;
+
+  let toastEl = document.getElementById("blog-toast");
+  if (!toastEl) {
+    toastEl = document.createElement("div");
+    toastEl.id = "blog-toast";
+    toastEl.className = "blog-toast";
+    toastEl.setAttribute("role", "status");
+    toastEl.setAttribute("aria-live", "polite");
+    document.body.appendChild(toastEl);
+  }
+
+  const iconSvg =
+    type === "error"
+      ? '<svg class="blog-toast-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v4a1 1 0 102 0V7zm-1 8a1.25 1.25 0 100-2.5A1.25 1.25 0 0010 15z" clip-rule="evenodd"/></svg>'
+      : '<svg class="blog-toast-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.707a1 1 0 00-1.414-1.414L9 10.172 7.707 8.879a1 1 0 10-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>';
+
+  toastEl.classList.remove("blog-toast-success", "blog-toast-error", "blog-toast-info");
+  toastEl.classList.add(`blog-toast-${type}`);
+  toastEl.innerHTML = `${iconSvg}<span class="blog-toast-message">${escapeHtml(message)}</span>`;
+
+  if (blogToastTimer) {
+    clearTimeout(blogToastTimer);
+    blogToastTimer = null;
+  }
+
+  requestAnimationFrame(() => {
+    toastEl.classList.add("is-visible");
+  });
+
+  blogToastTimer = setTimeout(() => {
+    toastEl.classList.remove("is-visible");
+    blogToastTimer = null;
+  }, duration);
+}
