@@ -1,5 +1,10 @@
 [
   {
+    "name": "[20261223]_[MySQL 다중 컬럼 인덱스 설계 전략과 Hashed 컬럼 인덱스 비교]_[SQL]_[]_[100만 건 주문 테이블에서 카디널리티 확인 방법과 복합 인덱스, Hashed 생성 컬럼 인덱스 비교].md",
+    "path": "backend/[20261223]_[MySQL 다중 컬럼 인덱스 설계 전략과 Hashed 컬럼 인덱스 비교]_[SQL]_[]_[100만 건 주문 테이블에서 카디널리티 확인 방법과 복합 인덱스, Hashed 생성 컬럼 인덱스 비교].md",
+    "download_url": "backend/[20261223]_[MySQL 다중 컬럼 인덱스 설계 전략과 Hashed 컬럼 인덱스 비교]_[SQL]_[]_[100만 건 주문 테이블에서 카디널리티 확인 방법과 복합 인덱스, Hashed 생성 컬럼 인덱스 비교].md"
+  },
+  {
     "name": "[20261222]_[MySQL Offset과 Cursor(No-Offset) 페이징 비교]_[SQL]_[]_[100만 건 결제 테이블에서 Offset, Deferred Join, Cursor 페이징 실행 계획과 조회 성능 비교].md",
     "path": "backend/[20261222]_[MySQL Offset과 Cursor(No-Offset) 페이징 비교]_[SQL]_[]_[100만 건 결제 테이블에서 Offset, Deferred Join, Cursor 페이징 실행 계획과 조회 성능 비교].md",
     "download_url": "backend/[20261222]_[MySQL Offset과 Cursor(No-Offset) 페이징 비교]_[SQL]_[]_[100만 건 결제 테이블에서 Offset, Deferred Join, Cursor 페이징 실행 계획과 조회 성능 비교].md"
