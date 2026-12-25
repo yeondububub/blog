@@ -1,5 +1,10 @@
 [
   {
+    "name": "[20261224]_[Cross-Site Scripting (XSS)]_[Web]_[]_[XSS의 발생 원리와 유형별 동작 흐름 및 방어 대책].md",
+    "path": "security/[20261224]_[Cross-Site Scripting (XSS)]_[Web]_[]_[XSS의 발생 원리와 유형별 동작 흐름 및 방어 대책].md",
+    "download_url": "security/[20261224]_[Cross-Site Scripting (XSS)]_[Web]_[]_[XSS의 발생 원리와 유형별 동작 흐름 및 방어 대책].md"
+  },
+  {
     "name": "[20261223]_[MySQL 다중 컬럼 인덱스 설계 전략과 Hashed 컬럼 인덱스 비교]_[SQL]_[]_[100만 건 주문 테이블에서 카디널리티 확인 방법과 복합 인덱스, Hashed 생성 컬럼 인덱스 비교].md",
     "path": "backend/[20261223]_[MySQL 다중 컬럼 인덱스 설계 전략과 Hashed 컬럼 인덱스 비교]_[SQL]_[]_[100만 건 주문 테이블에서 카디널리티 확인 방법과 복합 인덱스, Hashed 생성 컬럼 인덱스 비교].md",
     "download_url": "backend/[20261223]_[MySQL 다중 컬럼 인덱스 설계 전략과 Hashed 컬럼 인덱스 비교]_[SQL]_[]_[100만 건 주문 테이블에서 카디널리티 확인 방법과 복합 인덱스, Hashed 생성 컬럼 인덱스 비교].md"
