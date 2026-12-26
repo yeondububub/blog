@@ -2,10 +2,26 @@
  * 마크다운 및 Jupyter Notebook 본문 스타일링, KaTeX 수식, Mermaid 다이어그램, TOC(목차) 렌더링 모듈
  */
 
-// CommonMark 명세상 문장부호(예: ')') 뒤 닫는 '**'에 한글 조사 등이 바로 붙으면
-// Right-flanking delimiter 조건을 만족하지 못해 볼드체가 파싱되지 않는 문제를 보완합니다.
+// 1. CommonMark 명세상 문장부호(예: ')') 뒤 닫는 '**'에 한글 조사 등이 바로 붙으면
+//    볼드체가 파싱되지 않는 문제를 보완합니다.
+// 2. GFM 기본 규칙에서 단일 물결표(~) 쌍(예: "2~3개 ... 4~5개")이 취소선(<del>)으로
+//    오파싱되는 문제를 방지하고, 이중 물결표(~~...~~)만 취소선으로 처리합니다.
 if (typeof marked !== "undefined" && typeof marked.use === "function") {
   marked.use({
+    tokenizer: {
+      del(src) {
+        const match = /^~~(?!~)(?=\S)([\s\S]*?\S)~~(?!~)/.exec(src);
+        if (match) {
+          return {
+            type: "del",
+            raw: match[0],
+            text: match[1],
+            tokens: this.lexer.inlineTokens(match[1]),
+          };
+        }
+        return undefined;
+      },
+    },
     extensions: [
       {
         name: "strongKorean",
