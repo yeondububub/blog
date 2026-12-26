@@ -49,7 +49,7 @@ function escapeHtml(text) {
 
 const DEFAULT_THUMB_COUNT = 10;
 const POST_FILENAME_INFO_REGEX =
-  /^\[(\d{8})\]_\[(.*?)\]_\[(.*?)\]_\[(.*?)\]_\[(.*?)\](?:\_\[(.*?)\])?\.(md|ipynb)$/;
+  /^\[(\d{8})\]_\[(.*?)\]_\[(.*?)\]_\[(.*?)\]_\[(.*?)\](?:\_\[(.*?)\])?(?:\.(md|ipynb))?$/;
 
 let cachedDefaultThumbMap = null;
 let cachedDefaultThumbSignature = "";
@@ -138,7 +138,7 @@ function extractFileInfo(filename) {
         : `img/thumb${defaultThumbIndex}.png`,
       description: matches[5],
       author: matches[6] ? parseInt(matches[6], 10) : 0,
-      fileType: matches[7],
+      fileType: matches[7] || "md",
     };
   }
   return null;
@@ -173,6 +173,41 @@ function getPostDownloadUrl(post) {
   const cleanPath = rawUrl.replace(/^\/+/, "");
   const pathDir = window.location.pathname.replace(/\/[^\/]*\.[^\/]*$/, "").replace(/\/+$/, "") + "/";
   return `${window.location.origin}${pathDir}${cleanPath}`;
+}
+
+/**
+ * 포스트 본문 내 상대 경로 이미지(예: ./diagram.png, diagram.png)를
+ * 해당 포스트 폴더 기준의 URL로 변환합니다.
+ * 외부 URL, data URI, 루트 절대 경로, 기존 img/ 공용 경로는 그대로 유지합니다.
+ * @param {string} rawSrc - 원본 img src 속성값
+ * @param {string} baseDir - 포스트가 위치한 디렉터리 경로 (예: "backend/[20261226]_.../")
+ * @returns {string} 보정된 이미지 URL
+ */
+function resolveRelativePostImageUrl(rawSrc, baseDir) {
+  if (!rawSrc || !baseDir) return rawSrc || "";
+  const trimmed = rawSrc.trim();
+  if (
+    !trimmed ||
+    /^(https?:\/\/|\/\/|data:|blob:|\/|#)/i.test(trimmed) ||
+    trimmed.startsWith("img/")
+  ) {
+    return trimmed;
+  }
+
+  const normalizedBase = baseDir.replace(/^\/+/, "").replace(/\/?$/, "/");
+  const normalizedRel = trimmed.replace(/^\.\//, "");
+  const encodedPath = `${normalizedBase}${normalizedRel}`
+    .split("/")
+    .map((segment) => {
+      try {
+        return encodeURIComponent(decodeURIComponent(segment));
+      } catch (e) {
+        return encodeURIComponent(segment);
+      }
+    })
+    .join("/");
+
+  return getPostDownloadUrl(encodedPath);
 }
 
 let blogToastTimer = null;

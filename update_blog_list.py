@@ -28,6 +28,11 @@ POST_FILENAME_REGEX = re.compile(
     r"^\[(\d{8})\]_\[(.*?)\]_\[(.*?)\]_\[(.*?)\]_\[(.*?)\](?:_\[(.*?)\])?\.(md|ipynb)$"
 )
 
+# 폴더형 포스트 이름 정규식 패턴: [YYYYMMDD]_[제목]_[카테고리]_[썸네일]_[설명](_[저자ID])
+POST_FOLDER_REGEX = re.compile(
+    r"^\[(\d{8})\]_\[(.*?)\]_\[(.*?)\]_\[(.*?)\]_\[(.*?)\](?:_\[(.*?)\])?$"
+)
+
 
 def normalize_nfc(text: str) -> str:
     """macOS 파일 시스템의 NFD 한글 자모 분리를 표준 NFC 형태로 정규화합니다."""
@@ -86,22 +91,58 @@ def generate_blog_list(post_folders: list[str]) -> list[dict[str, str]]:
             continue
 
         for entry in os.listdir(folder_path):
-            filename = normalize_nfc(entry)
-            if not POST_FILENAME_REGEX.match(filename):
+            entry_path = folder_path / entry
+            normalized_entry = normalize_nfc(entry)
+
+            # 1. 폴더형 포스트: [YYYYMMDD]_[제목]_[카테고리]_[썸네일]_[설명]/index.(md|ipynb)
+            if entry_path.is_dir():
+                if not POST_FOLDER_REGEX.match(normalized_entry):
+                    continue
+
+                if (entry_path / "index.md").is_file():
+                    index_filename = "index.md"
+                    file_ext = "md"
+                elif (entry_path / "index.ipynb").is_file():
+                    index_filename = "index.ipynb"
+                    file_ext = "ipynb"
+                else:
+                    continue
+
+                relative_dir = f"{folder}/{normalized_entry}"
+                relative_path = f"{relative_dir}/{index_filename}"
+                byte_length = len(normalized_entry.encode("utf-8"))
+                if byte_length > MAX_FILENAME_UTF8_BYTES:
+                    oversized_files.append((relative_dir, byte_length))
+
+                bad_chars = sorted(FORBIDDEN_FILENAME_CHARS.intersection(normalized_entry))
+                if bad_chars:
+                    invalid_char_files.append((relative_dir, ", ".join(bad_chars)))
+
+                posts.append(
+                    {
+                        "name": f"{normalized_entry}.{file_ext}",
+                        "path": relative_path,
+                        "download_url": relative_path,
+                    }
+                )
                 continue
 
-            relative_path = f"{folder}/{filename}"
-            byte_length = len(filename.encode("utf-8"))
+            # 2. 단일 파일형 포스트(하위 호환): [YYYYMMDD]_... .(md|ipynb)
+            if not POST_FILENAME_REGEX.match(normalized_entry):
+                continue
+
+            relative_path = f"{folder}/{normalized_entry}"
+            byte_length = len(normalized_entry.encode("utf-8"))
             if byte_length > MAX_FILENAME_UTF8_BYTES:
                 oversized_files.append((relative_path, byte_length))
 
-            bad_chars = sorted(FORBIDDEN_FILENAME_CHARS.intersection(filename))
+            bad_chars = sorted(FORBIDDEN_FILENAME_CHARS.intersection(normalized_entry))
             if bad_chars:
                 invalid_char_files.append((relative_path, ", ".join(bad_chars)))
 
             posts.append(
                 {
-                    "name": filename,
+                    "name": normalized_entry,
                     "path": relative_path,
                     "download_url": relative_path,
                 }

@@ -732,20 +732,25 @@ async function handleRoute() {
 
     const postNameDecode = postParam.normalize("NFC");
     const postInfo = extractFileInfo(postNameDecode);
-    const targetPost = blogList.find(
-      (p) => p.name.normalize("NFC") === postNameDecode
-    );
+    const targetPost = blogList.find((p) => {
+      const normalized = p.name.normalize("NFC");
+      return normalized === postNameDecode || normalized === `${postNameDecode}.md`;
+    });
     const fetchUrl = targetPost
       ? getPostDownloadUrl(targetPost)
       : getPostDownloadUrl(`blog/${postNameDecode}`);
+    const targetPostPath = targetPost ? targetPost.download_url || targetPost.path || "" : "";
+    const postBaseDir = targetPostPath.includes("/")
+      ? targetPostPath.slice(0, targetPostPath.lastIndexOf("/") + 1)
+      : "";
 
     try {
       const response = await fetch(fetchUrl);
       const text = await response.text();
       if (postInfo && postInfo.fileType === "md") {
-        styleMarkdown("post", text, postInfo);
+        styleMarkdown("post", text, postInfo, postBaseDir);
       } else {
-        styleJupyter("post", text, postInfo);
+        styleJupyter("post", text, postInfo, postBaseDir);
       }
       window.scrollTo(0, 0);
     } catch (error) {

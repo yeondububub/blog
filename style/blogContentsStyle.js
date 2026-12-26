@@ -328,11 +328,22 @@ function parseMarkdownWithMath(text) {
  * @param {'post'|'menu'} kinds - 본문 유형 ('post': 블로그 게시글, 'menu': 단독 페이지)
  * @param {string} text - 원본 마크다운 문자열
  * @param {object|null} [title_info=null] - 포스트 메타데이터 정보 객체
+ * @param {string} [baseDir=''] - 포스트가 위치한 디렉터리 경로 (상대 경로 이미지 보정용)
  */
-function styleMarkdown(kinds, text, title_info = null) {
+function styleMarkdown(kinds, text, title_info = null, baseDir = "") {
   const tempDiv = document.createElement("div");
   const html = parseMarkdownWithMath(text);
   tempDiv.innerHTML = html;
+
+  // 0. 폴더형 포스트 내부의 상대 경로 이미지(./image.png 등)를 포스트 디렉터리 기준으로 보정
+  if (baseDir && typeof resolveRelativePostImageUrl === "function") {
+    tempDiv.querySelectorAll("img").forEach((img) => {
+      const rawSrc = img.getAttribute("src");
+      if (rawSrc) {
+        img.setAttribute("src", resolveRelativePostImageUrl(rawSrc, baseDir));
+      }
+    });
+  }
 
   // 1. Mermaid 다이어그램 코드 블록 변환 (pre 스타일링 전에 수행)
   tempDiv.querySelectorAll("code").forEach((codeEl) => {
@@ -443,9 +454,18 @@ function renderMath(element) {
  * @param {string} text - .ipynb 파일 JSON 텍스트
  * @param {object|null} [title_info=null] - 포스트 메타데이터 정보 객체
  */
-function styleJupyter(kinds, text, title_info = null) {
+function styleJupyter(kinds, text, title_info = null, baseDir = "") {
   const tempDiv = document.createElement("div");
   tempDiv.innerHTML = convertIpynbToHtml(text);
+
+  if (baseDir && typeof resolveRelativePostImageUrl === "function") {
+    tempDiv.querySelectorAll(".markdown-cell img").forEach((img) => {
+      const rawSrc = img.getAttribute("src");
+      if (rawSrc) {
+        img.setAttribute("src", resolveRelativePostImageUrl(rawSrc, baseDir));
+      }
+    });
+  }
 
   tempDiv.querySelectorAll(".markdown-cell").forEach((markdownCell) => {
     applyPostTypography(markdownCell);
