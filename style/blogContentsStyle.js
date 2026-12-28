@@ -372,7 +372,7 @@ function styleMarkdown(kinds, text, title_info = null, baseDir = "") {
   // 3. 소스 코드 블록 스타일링 및 복사(Copy) 버튼 추가
   attachPreCopyButtons(tempDiv, postpreStyle);
   tempDiv
-    .querySelectorAll("code")
+    .querySelectorAll("pre code")
     .forEach((code) => code.classList.add(...postcodeStyle.split(" ")));
 
   // 4. 블로그 포스트 상단 헤더 섹션(카테고리, 제목, 작성자, 날짜, 썸네일) 생성
@@ -476,7 +476,7 @@ function styleJupyter(kinds, text, title_info = null, baseDir = "") {
   attachPreCopyButtons(tempDiv, notebookpreStyle);
 
   tempDiv
-    .querySelectorAll("code")
+    .querySelectorAll("pre code")
     .forEach((code) => code.classList.add(...notebookcodeStyle.split(" ")));
 
   const contentsDiv = document.getElementById("contents");

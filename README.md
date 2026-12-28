@@ -2,12 +2,14 @@
 
 ## 1. 블로그 포스트 작성법
 
-### 1.1 파일 저장 위치 및 명명 규칙
-각 카테고리 폴더(`backend`, `development`, `security`, `data`, `ios`, `blog`) 내에 마크다운(`.md`) 또는 주피터 노트북(`.ipynb`) 파일로 작성합니다.
+### 1.1 폴더 저장 위치 및 명명 규칙
+각 카테고리 폴더(`backend`, `ai`, `development`, `blog`, `ios`, `security`) 내에 **글별 폴더**를 생성하고, 그 안에 메인 글 파일인 `index.md`를 작성합니다.
 
-- **파일명 형식 (5개 블록)**:
+- **폴더 및 파일 구조 (5개 블록)**:
   ```text
-  [YYYYMMDD]_[제목]_[태그]_[썸네일]_[요약설명].md
+  [YYYYMMDD]_[제목]_[태그]_[썸네일]_[요약설명]/
+   ├── index.md
+   └── explain.png   (본문용 이미지, 마크다운에서 ./explain.png 로 참조)
   ```
 
 | 영역 | 설명 | 작성 예시 |
@@ -20,17 +22,18 @@
 
 - **작성 예시**:
   ```text
-  [20260815]_[Transactional Outbox 패턴]_[Spring, Kafka]_[spring.png]_[분산 시스템 환경에서 이중 쓰기 문제를 해결하는 트랜잭셔널 아웃박스 패턴 구현].md
+  backend/[20260815]_[Transactional Outbox 패턴]_[Spring, Kafka]_[spring.png]_[분산 시스템 환경에서 이중 쓰기 문제를 해결하는 트랜잭셔널 아웃박스 패턴 구현]/index.md
   ```
+- **이미지 관리**:
+  - **썸네일**: 루트 `img/` 폴더에서 관리합니다.
+  - **본문 이미지**: 해당 글 폴더 안에 함께 저장하고 `![설명](./explain.png)`처럼 상대 경로로 참조합니다.
 
-### 1.2 블로그 목록 등록 (자동화)
-새 글을 작성한 후에는 루트 경로의 `update_blog_list.py` 스크립트를 실행하면 각 폴더를 스캔하여 `data/local_blogList.json` 및 `data/local_blogMenu.json`을 자동으로 갱신합니다.
+### 1.2 블로그 목록 등록
+새 글을 작성하거나 수정한 후에는 루트 경로에서 `update_blog_list.py` 스크립트를 실행해 `data/local_blogList.json` 및 `data/local_blogMenu.json`을 갱신합니다.
 
 ```bash
 python3 update_blog_list.py
 ```
-
-또한 GitHub Actions 워크플로(`.github/workflows/update-blog-list.yml`)가 설정되어 있어, `main` 브랜치에 새 마크다운 파일을 푸시하면 자동으로 JSON 목록이 갱신됩니다.
 
 ---
 
