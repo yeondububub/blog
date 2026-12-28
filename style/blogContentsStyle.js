@@ -55,7 +55,9 @@ if (typeof marked !== "undefined" && typeof marked.use === "function") {
  */
 function isInsideDiagramElement(el) {
   return Boolean(
-    el.closest(".diagram-container, .diagram-card, .mermaid, svg, .link-preview-card")
+    el.closest(
+      ".diagram-container, .diagram-card, .mermaid, svg, .link-preview-card, .about-social-links"
+    )
   );
 }
 

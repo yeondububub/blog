@@ -888,4 +888,56 @@ html.dark .blog-toast {
 .blog-toast-message {
   white-space: nowrap;
 }
+
+/* ==========================================================================
+   About Page Social Icon Buttons
+   ========================================================================== */
+.about-social-links {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.about-social-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.625rem;
+  height: 2.625rem;
+  border-radius: 0.625rem;
+  background-color: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  text-decoration: none !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.about-social-btn:hover {
+  background-color: #e5e7eb;
+  border-color: #d1d5db;
+  transform: translateY(-1px);
+}
+
+html.dark .about-social-btn {
+  background-color: #1f232a;
+  border-color: #2f3540;
+}
+
+html.dark .about-social-btn:hover {
+  background-color: #2a2f3a;
+  border-color: #4b5563;
+}
+
+.about-social-icon {
+  width: 1.375rem;
+  height: 1.375rem;
+  display: block;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+}
+
+html.dark .about-social-icon-github {
+  filter: invert(1) brightness(1.1);
+}
 /*# sourceMappingURL=style.css.map */
