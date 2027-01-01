@@ -1,8 +1,13 @@
 [
   {
-    "name": "[20261228]_[Hibernate 6에서 Enum이 MySQL ENUM 타입으로 생성되는 이유와 VARCHAR 유지 방법]_[Spring, JPA]_[]_[Hibernate 6의 Enum 매핑 변화와 VARCHAR 유지 방법 정리].md",
-    "path": "backend/[20261228]_[Hibernate 6에서 Enum이 MySQL ENUM 타입으로 생성되는 이유와 VARCHAR 유지 방법]_[Spring, JPA]_[]_[Hibernate 6의 Enum 매핑 변화와 VARCHAR 유지 방법 정리]/index.md",
-    "download_url": "backend/[20261228]_[Hibernate 6에서 Enum이 MySQL ENUM 타입으로 생성되는 이유와 VARCHAR 유지 방법]_[Spring, JPA]_[]_[Hibernate 6의 Enum 매핑 변화와 VARCHAR 유지 방법 정리]/index.md"
+    "name": "[20261228]_[MySQL ORDER BY 최적화와 filesort 동작 원리]_[SQL]_[]_[인덱스 유무에 따른 ORDER BY 실행 계획, sort_buffer_size 튜닝, 정렬 안정성 비교].md",
+    "path": "backend/[20261228]_[MySQL ORDER BY 최적화와 filesort 동작 원리]_[SQL]_[]_[인덱스 유무에 따른 ORDER BY 실행 계획, sort_buffer_size 튜닝, 정렬 안정성 비교]/index.md",
+    "download_url": "backend/[20261228]_[MySQL ORDER BY 최적화와 filesort 동작 원리]_[SQL]_[]_[인덱스 유무에 따른 ORDER BY 실행 계획, sort_buffer_size 튜닝, 정렬 안정성 비교]/index.md"
+  },
+  {
+    "name": "[20261227]_[Hibernate 6에서 Enum이 MySQL ENUM 타입으로 생성되는 이유와 VARCHAR 유지 방법]_[Spring, JPA]_[]_[Hibernate 6의 Enum 매핑 변화와 VARCHAR 유지 방법 정리].md",
+    "path": "backend/[20261227]_[Hibernate 6에서 Enum이 MySQL ENUM 타입으로 생성되는 이유와 VARCHAR 유지 방법]_[Spring, JPA]_[]_[Hibernate 6의 Enum 매핑 변화와 VARCHAR 유지 방법 정리]/index.md",
+    "download_url": "backend/[20261227]_[Hibernate 6에서 Enum이 MySQL ENUM 타입으로 생성되는 이유와 VARCHAR 유지 방법]_[Spring, JPA]_[]_[Hibernate 6의 Enum 매핑 변화와 VARCHAR 유지 방법 정리]/index.md"
   },
   {
     "name": "[20261226]_[MySQL 커버링 인덱스 원리와 성능 비교]_[SQL]_[]_[100만 건 주문 테이블에서 일반 복합 인덱스와 커버링 인덱스의 실행 계획과 조회 성능 비교].md",

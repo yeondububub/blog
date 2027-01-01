@@ -127,4 +127,4 @@ Hibernate 6에는 `hibernate.type.prefer_native_enum_types` 설정이 있지만,
 - **MySQL `ENUM`이 맞는 경우**: 고정 코드처럼 값 목록이 거의 변하지 않고, 저장 공간 절약과 DB 레벨 제약이 우선일 때.
 - **`VARCHAR`가 맞는 경우**: 주문·결제 상태처럼 비즈니스 요구에 따라 상태가 추가되거나, 이미 `VARCHAR`로 운영 중인 테이블을 Spring Boot 3(Hibernate 6)으로 마이그레이션할 때.
 
-`bank-system`의 `PaymentJpaEntity`·`PaymentHistoryJpaEntity`처럼 도메인 상태값이 변경될 가능성이 있는 컬럼은 `VARCHAR(30)`으로 고정해 두는 편이 상태 추가·롤백 시의 운영 부담이 적습니다.
+도메인 상태값이 변경될 가능성이 있는 컬럼은 `VARCHAR(30)`으로 고정해 두는 편이 상태 추가·롤백 시의 운영 부담이 적습니다.
